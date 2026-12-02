@@ -1,8 +1,4 @@
-import {
-    IonIcon,
-    IonRouterLink,
-} from "@ionic/react";
-import { home, list } from "ionicons/icons";
+import { IonRouterLink } from "@ionic/react";
 import { useLocation } from "react-router-dom";
 import "./NavBar.css";
 

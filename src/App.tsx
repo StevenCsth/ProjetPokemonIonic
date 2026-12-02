@@ -1,10 +1,20 @@
-import { Redirect, Route } from 'react-router-dom';
+import { Route } from 'react-router-dom';
 import { IonApp, IonRouterOutlet, setupIonicReact } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
-import Home from './pages/Home';
-import Teams from './pages/Teams';
+import { lazy, Suspense } from 'react';
+import { IonSpinner } from '@ionic/react';
 import NavBar from './components/NavBar';
-import Detail from './pages/Detail';
+
+// Chaque page est chargée à la demande pour alléger le premier affichage.
+const Home = lazy(() => import('./pages/Home'));
+const Teams = lazy(() => import('./pages/Teams'));
+const Detail = lazy(() => import('./pages/Detail'));
+
+const PageLoader = () => (
+  <div className="page-loader" role="status" aria-label="Loading">
+    <IonSpinner name="crescent" />
+  </div>
+);
 
 /* Core CSS required for Ionic components to work properly */
 import '@ionic/react/css/core.css';
@@ -34,13 +44,19 @@ const App: React.FC = () => (
       <NavBar />
       <IonRouterOutlet>
         <Route exact path="/">
-          <Home />
+          <Suspense fallback={<PageLoader />}>
+            <Home />
+          </Suspense>
         </Route>
         <Route exact path="/teams">
-          <Teams />
+          <Suspense fallback={<PageLoader />}>
+            <Teams />
+          </Suspense>
         </Route>
         <Route exact path="/pokemon/:name">
-          <Detail />
+          <Suspense fallback={<PageLoader />}>
+            <Detail />
+          </Suspense>
         </Route>
       </IonRouterOutlet>
     </IonReactRouter>

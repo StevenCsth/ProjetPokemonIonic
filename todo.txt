@@ -1,3 +1,0 @@
-idée projet pokemon 
-- sur le random team, faire en sorte que les pokés qui sont pick aient des capacité qui font sens avec les poké choisit + leur capacité spécial  
-- faire en sorte de traduire tous via i8n module 

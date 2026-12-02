@@ -86,3 +86,11 @@ ion-searchbar {
     --border-color: rgba(36, 36, 35, 0.08);
     --color: var(--color-text-primary);
 }
+
+.page-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -1,0 +1,51 @@
+.team-coverage {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 14px;
+    border-radius: 12px;
+    background: rgba(251, 247, 244, 0.96);
+    border: 1px solid rgba(36, 36, 35, 0.08);
+    color: #242423;
+}
+
+.team-coverage h4 {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.coverage-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.coverage-empty {
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.coverage-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.coverage-table th,
+.coverage-table td {
+    padding: 4px 6px;
+    text-align: center;
+    border-bottom: 1px solid rgba(36, 36, 35, 0.08);
+}
+
+.coverage-table th:first-child,
+.coverage-table td:first-child {
+    text-align: left;
+}
+
+.coverage-table tr.is-weak td {
+    background: rgba(194, 46, 40, 0.1);
+    font-weight: 700;
+}

@@ -1,60 +1,48 @@
-import { IonCard, IonCardContent } from "@ionic/react";
+import { memo } from "react";
+import { IonCard, IonCardContent, IonSkeletonText } from "@ionic/react";
+import TypeBadge from "./TypeBadge";
+import { typeColor } from "../lib/color";
 import "./Card.css";
-import { POKEMON_TYPE_COLORS } from "../constants/pokemonTypeColors";
 
 type CardProps = {
     name: string;
     image: string;
+    /** `undefined` = types en cours de chargement (affiche un skeleton). */
     types?: string[];
-    tintColor?: string;
-    onClick?: () => void;
+    onSelect?: (name: string) => void;
 };
 
-function readableTextColor(hexColor: string) {
-    const hex = hexColor.replace("#", "");
-    const r = parseInt(hex.slice(0, 2), 16);
-    const g = parseInt(hex.slice(2, 4), 16);
-    const b = parseInt(hex.slice(4, 6), 16);
-    const luminance = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-    return luminance > 0.65 ? "#242423" : "#FFFFFF";
-}
+function Card({ name, image, types, onSelect }: CardProps) {
+    const tint = types?.[0] ? typeColor(types[0]) : undefined;
 
-export default function Card({ name, image, types, tintColor, onClick }: CardProps) {
     return (
         <IonCard
             className="pokemon-card"
-            button={Boolean(onClick)}
-            onClick={onClick}
-            style={
-                tintColor
-                    ? ({
-                          ["--card-tint" as any]: tintColor,
-                      } as React.CSSProperties)
-                    : undefined
-            }
+            button={Boolean(onSelect)}
+            onClick={onSelect ? () => onSelect(name) : undefined}
+            style={tint ? ({ "--card-tint": tint } as React.CSSProperties) : undefined}
         >
-            <img src={image} alt={name} className="card-image" />
+            <img
+                src={image}
+                alt={name}
+                className="card-image"
+                width={120}
+                height={120}
+                loading="lazy"
+                decoding="async"
+            />
             <IonCardContent className="card-content">
                 <h2 className="card-title">{name}</h2>
-                {types && types.length > 0 && (
-                    <div className="card-types">
-                        {types.map((t) => (
-                            <span
-                                key={t}
-                                className="card-type"
-                                style={{
-                                    background: POKEMON_TYPE_COLORS[t.toLowerCase()] ?? "#94a3b8",
-                                    color: readableTextColor(
-                                        POKEMON_TYPE_COLORS[t.toLowerCase()] ?? "#94a3b8"
-                                    ),
-                                }}
-                            >
-                                {t}
-                            </span>
-                        ))}
-                    </div>
-                )}
+                <div className="card-types">
+                    {types === undefined ? (
+                        <IonSkeletonText animated style={{ width: 64, height: 18, borderRadius: 999 }} />
+                    ) : (
+                        types.map((t) => <TypeBadge key={t} type={t} className="card-type" />)
+                    )}
+                </div>
             </IonCardContent>
         </IonCard>
     );
 }
+
+export default memo(Card);
